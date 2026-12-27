@@ -65,3 +65,7 @@ data/
 # Misc
 .env.production.local
 .env.development.local
+
+.venv/
+verification/*.onnx
+__pycache__/

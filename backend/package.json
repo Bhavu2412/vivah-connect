@@ -6,9 +6,15 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
-    "seed": "node src/utils/seeder.js"
+    "seed": "node src/utils/seeder.js",
+    "demo": "node src/portal.js --demo",
+    "portal": "node src/portal.js",
+    "icons": "esbuild icons.js --bundle --minify --outfile=public/icons.js",
+    "test:portal": "node test-portal.js"
   },
   "dependencies": {
+    "@fontsource/dm-sans": "^5.3.1",
+    "@fontsource/lora": "^5.3.1",
     "axios": "^1.6.2",
     "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",
@@ -18,8 +24,10 @@
     "express-rate-limit": "^7.1.5",
     "express-validator": "^7.0.1",
     "fs": "^0.0.1-security",
+    "google-auth-library": "^11.4.1",
     "helmet": "^7.1.0",
     "jsonwebtoken": "^9.0.2",
+    "lucide": "^1.96.0",
     "mongoose": "^8.0.3",
     "morgan": "^1.10.0",
     "multer": "^1.4.5-lts.1",
@@ -31,6 +39,8 @@
     "zod": "^3.24.2"
   },
   "devDependencies": {
-    "nodemon": "^3.0.2"
+    "esbuild": "^0.28.2",
+    "nodemon": "^3.0.2",
+    "prettier": "^3.10.3"
   }
 }

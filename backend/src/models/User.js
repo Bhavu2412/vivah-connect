@@ -37,11 +37,17 @@ const familySchema = new mongoose.Schema({
 const userSchema = new mongoose.Schema({
   fullName: { type: String, required: true, trim: true },
   email: { type: String, required: true, unique: true, lowercase: true, trim: true },
+  managedAdmin: Boolean,
+  googleId: {type:String, unique:true, sparse:true, select:false},
   phone: { type: String, unique: true, sparse: true },
   password: { type: String, required: true, minlength: 6, select: false },
   gender: { type: String, enum: ['Male', 'Female', 'Other'], required: true },
   dateOfBirth: { type: Date, required: true },
   atak: String,
+  gallery: { type: [String], select: false },
+  portrait: String, religion: String, community: String, language: String,
+  diet: String, hobbies: String, familySummary: String, expectations: String,
+  seeking: String, preferredMin: Number, preferredMax: Number,
   maritalStatus: { type: String, enum: ['never_married', 'divorced', 'widowed', 'separated'], default: 'never_married' },
   city: String,
   state: String,
@@ -63,6 +69,9 @@ const userSchema = new mongoose.Schema({
   partnerPreferences: partnerPreferenceSchema,
 
   role: { type: String, enum: ['user', 'admin'], default: 'user' },
+  verifiedAt: Date,
+  demoMatched: Boolean,
+  photoVersion: { type: Number, default: 0 },
   isVerified: { type: Boolean, default: false },
   isActive: { type: Boolean, default: true },
   isSuspended: { type: Boolean, default: false },
@@ -105,7 +114,7 @@ userSchema.methods.calculateCompleteness = function () {
     this.city, this.state, this.education, this.profession,
      this.aboutMe, this.horoscope?.rashi,
     this.family?.fatherOccupation, this.annualIncome, this.height,
-    this.family.fatherName, this.family.motherName, this .college, this.siblings,
+    this.family?.fatherName, this.family?.motherName, this.college, this.family?.siblings,
   ];
   const filled = fields.filter(Boolean).length;
   return Math.round((filled / fields.length) * 100);
@@ -113,8 +122,11 @@ userSchema.methods.calculateCompleteness = function () {
 
 userSchema.virtual('age').get(function () {
   if (!this.dateOfBirth) return null;
-  const diff = Date.now() - new Date(this.dateOfBirth).getTime();
-  return Math.floor(diff / (365.25 * 24 * 60 * 60 * 1000));
+  const now = new Date();
+  const birth = this.dateOfBirth;
+  const beforeBirthday = now.getUTCMonth() < birth.getUTCMonth() ||
+    (now.getUTCMonth() === birth.getUTCMonth() && now.getUTCDate() < birth.getUTCDate());
+  return now.getUTCFullYear() - birth.getUTCFullYear() - Number(beforeBirthday);
 });
 
 userSchema.set('toJSON', { virtuals: true });
