@@ -867,9 +867,7 @@ function inbox() {
     .map((p) =>
       button(
         "chat",
-        photo(p) +
-          `<span><strong>${esc(p.fullName)}</strong><small>${esc(p.city)} · ${esc(p.profession)}</small></span>` +
-          icon("chevron-right"),
+        photo(p) + `<span><strong>${esc(p.fullName)}</strong></span>`,
         "event" + (p === active ? " selected" : ""),
         p.id,
       ),

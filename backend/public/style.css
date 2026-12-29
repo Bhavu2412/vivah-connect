@@ -1096,7 +1096,7 @@ form select {
 }
 .inbox {
   display: grid;
-  grid-template-columns: minmax(255px, 30%) minmax(0, 1fr);
+  grid-template-columns: clamp(220px, 23%, 280px) minmax(0, 1fr);
   height: calc(100dvh - 150px);
   min-height: 360px;
   overflow: hidden;
@@ -1104,26 +1104,27 @@ form select {
 .contacts {
   overflow: auto;
   border-right: 1px solid var(--line);
-  padding: 12px;
+  padding: 4px;
 }
 .contacts h2 {
-  padding: 10px 12px 16px;
+  padding: 4px;
   font-size: 18px;
 }
 .contacts .event {
-  padding: 14px 10px;
+  padding: 4px;
+  min-height: 0;
   border-radius: 12px;
-  gap: 10px;
+  gap: 4px;
 }
 .contacts .event span:not(.photo) {
+  flex: 1;
   overflow-wrap: anywhere;
 }
-.contacts .event svg {
-  margin-left: auto;
-  width: 15px;
-}
 .contacts .event:hover,
-.contacts .selected {
+.contacts .event:focus-visible {
+  background: #fff3f7;
+}
+.contacts .event.selected {
   background: var(--pink);
 }
 .choose {
@@ -1502,18 +1503,36 @@ aside .sign-out svg {
   opacity: 1;
   color: white;
 }
-#edit {
-  max-width: 960px;
+main:has(#edit) {
+  max-width: none;
+  min-height: 100dvh;
+  padding: 4px;
 }
+main:has(#edit) :is(header, .mobile) {
+  margin-bottom: 5px;
+}
+#edit {
+  width: 100%;
+  margin: 0;
+  gap: 4px;
+}
+#edit :is(input, select, textarea, .primary) {
+  padding: 4px;
+}
+#edit .primary {
+  min-width: 120px;
+  min-height: 38px;
+}
+#edit p { margin: 0; }
 #edit section {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-  padding: 24px;
+  gap: 4px;
+  padding: 4px;
 }
 #edit section:first-child {
   grid-template-columns: minmax(0, 1fr);
-  gap: 8px;
+  gap: 4px;
 }
 #edit textarea {
   min-height: 90px;
@@ -1523,10 +1542,10 @@ aside .sign-out svg {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 25px;
+  gap: 4px;
   position: sticky;
   bottom: 0;
-  padding: 14px 20px;
+  padding: 4px;
   background: white;
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -1534,7 +1553,7 @@ aside .sign-out svg {
 @media (max-width: 780px) {
   #edit section {
     grid-template-columns: minmax(0, 1fr);
-    padding: 16px;
+    padding: 4px;
   }
 }
 #edit section[hidden] {
@@ -1545,12 +1564,12 @@ aside .sign-out svg {
 }
 .edit-tabs {
   display: flex;
-  gap: 6px;
+  gap: 4px;
   flex-wrap: wrap;
   border-bottom: 1px solid var(--line);
 }
 .edit-tabs button {
-  padding: 10px 12px;
+  padding: 4px;
   color: var(--sub);
   border-bottom: 2px solid transparent;
 }
@@ -1567,7 +1586,7 @@ aside .sign-out svg {
 #slots {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 14px;
+  gap: 4px;
 }
 .slot-image {
   aspect-ratio: 1;
@@ -1584,7 +1603,7 @@ aside .sign-out svg {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 6px;
+  gap: 4px;
   padding: 8px 0;
   font-size: 12px;
 }
@@ -1599,6 +1618,6 @@ aside .sign-out svg {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .edit-tabs button {
-    padding: 8px;
+    padding: 4px;
   }
 }
